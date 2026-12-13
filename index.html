@@ -1,0 +1,123 @@
+!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#168aad">
+  <title>Зачётный сервер</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #073b4c;
+      background:,
+        linear-gradient(135deg, #e0fbfc, #90e0ef 67%, #48cae4);
+    }
+
+    .card {
+      width: min(100%, 680px);
+      padding: clamp(28px, 6vw, 56px);
+      text-align: center;
+      background: rgb(255 255 255 / 76%);
+      border: 1px solid rgb(255 255 255 / 80%);
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgb(3 105 161 / 20%);
+      backdrop-filter: blur(12px);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      color: #075985;
+      background: #dff8ff;
+      border: 1px solid #a5eafa;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      color: #035388;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1.1;
+    }
+
+    .message {
+      margin: 22px 0 10px;
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .note {
+      margin: 0 auto 28px;
+      max-width: 48ch;
+      color: #356477;
+      line-height: 1.7;
+    }
+
+    button {
+      padding: 14px 24px;
+      color: white;
+      background: linear-gradient(135deg, #0878b9, #00a6c7);
+      border: 0;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgb(8 120 185 / 25%);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgb(8 120 185 / 32%);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #023e8a;
+      outline-offset: 4px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: #568093;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="badge">✨ Ура ✨</div>
+
+    <h1>Здравствуйте, товарищи!</h1>
+
+    <p class="message">
+      Мы не будем делать приложение ради добавления проксинга, но надеюсь веселый сайт вас от этого отвлечет
+    </p>
+
+    <button type="button" onclick="alert('Поставьте зачет')">
+      Сейчас вылетит птичка
+    </button>
+
+    <p class="footer">
+      C любовью, Кринжарики
+    </p>
+  </main>
+</body>
+</html>
