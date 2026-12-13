@@ -17,7 +17,102 @@
 
 ### Подготовка: Получение ВМ, установка и настройка Caddy и Ansible
 
+После получения доступа к ВМ и установки Ansible мы пробуем выполнить команду записи в текстовый файл:
+
+![Скриншот 1](screenshots/img1)
+
+Как видно, файл был создан, и его содержимое совпадает с заданным в команде. После этого другой командйо файл был удалён.
+
+Для более сложных инструкций нужно создать Ansible Playbook. Для этого мы создали папку roles и в ней роль caddy_deploy. В файле `roles/caddy_deploy/tasks/main.yml` описаны шаги выполнения.
+
+```yml
+---
+# tasks file for caddy_deploy
+
+- name: Install prerequisites
+  apt:
+    pkg:
+    - debian-keyring
+    - debian-archive-keyring
+    - apt-transport-https
+    - curl
+
+- name: Add key for Caddy repo
+  apt_key:
+    url: https://dl.cloudsmith.io/public/caddy/stable/gpg.key
+    state: present
+    keyring: /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+
+- name: add Caddy repo
+  apt_repository:
+    repo: "deb [signed-by=/usr/share/keyrings/caddy-stable-archive-keyring.gpg] https://dl.cloudsmith.io/public/caddy/stable/deb/debian any-version main"
+    state: present
+    filename: caddy-stable
+
+- name: add Caddy src repo
+  apt_repository:
+    repo: "deb-src [signed-by=/usr/share/keyrings/caddy-stable-archive-keyring.gpg] https://dl.cloudsmith.io/public/caddy/stable/deb/debian any-version main"
+    state: present
+    filename: caddy-stable
+
+- name: Install Caddy webserver
+  apt:
+    name: caddy
+    update_cache: yes
+    state: present
+
+- name: Create config file
+  template:
+    src: templates/Caddyfile.j2 # Откуда берем
+    dest: /etc/caddy/Caddyfile # Куда кладем
+
+- name: Install custom index page
+  ansible.builtin.copy:
+    src: index.html
+    dest: /usr/share/caddy/index.html
+    owner: caddy
+    group: caddy
+    mode: '0644'
+
+- name: Reload with new config
+  service:
+    name: caddy
+    state: reloaded
+```
+
+Запуск плейбука:
+
+![Скриншот 2](https://github.com/user-attachments/assets/e030ddd3-7f91-4e71-a7cd-c658ff6a9b77)
+
 ### Задание 1: Переписать пример с созданием и удалением файла на плейбук формат
+
+Для задания была создана роль `file_playbook`.
+
+```yml
+- name: Create file with content
+  ansible.builtin.copy:
+    dest: $HOME/test.txt
+    content: |
+      Hello from Ansible!
+    mode: '0644'
+
+- name: Add line to file
+  ansible.builtin.lineinfile:
+    path: $HOME/test.txt
+    line: "NEW LINE"
+    state: present
+    create: true
+
+- name: Delete file
+  ansible.builtin.file:
+    path: $HOME/test.txt
+    state: absent
+
+```
+
+Запуск плейбука:
+
+![Скриншот 3](screenshots/img2)
 
 ### Задание 2: “Расширить” конфиг вебсервера Caddy любым функционалом по желанию
 
