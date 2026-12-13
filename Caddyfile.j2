@@ -1,0 +1,18 @@
+{{ domain_name }} {
+        redir /old / permanent
+
+        root * /usr/share/caddy
+
+        header {
+                X-Content-Type-Options "nosniff"
+                Referrer-Policy "strict-origin-when-cross-origin"
+        }
+
+        file_server
+
+        log {
+                output file {{ log.file }}
+                format json
+                level {{ log.level }}
+        }
+}
